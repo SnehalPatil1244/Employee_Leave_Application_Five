@@ -1,0 +1,95 @@
+<div class="container">
+  <div class="row">
+    <div class="col-md-8 offset-md-2">
+      <div class="card">
+        <div class="card-header bg-primary">
+          <h3 class="text-center p-3">Employee Leave Application</h3>
+        </div>
+        <div class="card-body">
+          <form #EmpForm="ngForm" (ngSubmit)="onempsubmit()">
+            <div class="form-group">
+              <label for="EmpName">Employee Name*</label>
+              <input type="text" ngModel #EmpName="ngModel" name="EmpName" required class="form-control"
+                pattern="[A-Za-z ]+$" minlength="3" maxlength="30">
+              <strong class="text-danger" *ngIf="EmpName.touched && EmpName.hasError('required')">
+                Employee Name Is Required Field.
+              </strong>
+              <strong class="text-danger" *ngIf="EmpName.dirty && EmpName.hasError('pattern')">
+                Enter A Valid Employee Name
+              </strong>
+              <strong class="text-danger" *ngIf="EmpName.dirty && EmpName.hasError('minlength')">
+                MinLength Of Employee Name Should Be
+                {{EmpName.errors?.['minlength'].requiredLength}} Actual Length Is
+                {{EmpName.errors?.['minlength'].actualLength}}
+              </strong>
+            </div>
+
+            <div class="form-group">
+              <label for="EmpId">Employee ID*</label>
+              <input type="text" ngModel #EmpId="ngModel" name="EmpId" required class="form-control">
+              <strong class="text-danger" *ngIf="EmpId.touched && EmpId.hasError('required')">
+                Employee ID Is A Required Field.
+              </strong>
+            </div>
+
+            <div class="form-group">
+              <label for="LeaveType">Leave Type*</label>
+              <select type="text" ngModel #LeaveType="ngModel" name="LeaveType" required class="form-control">
+                <option value="Casual Leave">Casual Leave</option>
+                <option value="Sick Leave">Sick Leave</option>
+                <option value="Earned Leave">Earned Leave</option>
+                <option value="Annual Leave">Annual Leave</option>
+                <option value="Maternity Leave">Maternity Leave</option>
+                <option value="Paternity Leave">Paternity Leave</option>
+                <option value="Marriage Leave">Marriage Leave</option>
+                <option value="Unpaid Leave">Unpaid Leave</option>
+                <option value="Study Leave">Study Leave</option>
+                <option value="Emergency Leave">Emergency Leave</option>
+                <option value="Half-Day Leave">Half-Day Leave</option>
+              </select>
+              <strong class="text-danger" *ngIf="LeaveType.touched && LeaveType.hasError('required')">
+                Leave Type Is A Required Field.
+              </strong>
+            </div>
+
+            <div class="form-group">
+              <label for="FromDate">From Date*</label>
+              <input type="date" ngModel [(ngModel)]="FormValue" #FormDate="ngModel" name="FromDate" required
+                class="form-control">
+              <strong class="text-danger" *ngIf="FormDate.touched && FormDate.hasError('required')">
+                Form Date Is A Required Field.
+              </strong>
+            </div>
+            <div class="form-group">
+              <label for="ToDate">To Date*</label>
+              <input type="date" ngModel [(ngModel)]="ToValue" #ToDate="ngModel" name="ToDate" class="form-control"
+                required>
+              <strong class="text-danger" *ngIf="ToDate.touched && ToDate.hasError('required')">
+                To Date Is A Required Field.
+              </strong>
+              <strong class="text-danger" *ngIf="ToValue && FormValue && ToValue < FormValue">
+                To Date Can Not Be Less than FromDate
+              </strong>
+            </div>
+
+            <div class="form-group">
+              <label for="reason">Reason*</label>
+              <textarea type="text" ngModel #reason="ngModel" name="reason" class="form-control" required rows="3"
+                minlength="20"></textarea>
+              <strong class="text-danger" *ngIf="reason.touched && reason.hasError('required')">
+                Reason Is A Required Field.
+              </strong>
+              <strong class="text-danger" *ngIf="reason.dirty && reason.hasError('minlength')">
+                MinLength of Reson Should Be
+                {{reason.errors?.['minlength'].requiredLength}} Actual Length Is
+                {{reason.errors?.['minlength'].actualLength}}
+              </strong>
+            </div>
+            <button class="btn btn-block btn-primary">Apply</button>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
